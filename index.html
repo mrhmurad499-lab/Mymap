@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Visited Locations</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; text-align: center; background: #1a1a1a; color: #fff; }
+    h1 { background: #222; color: #00ffcc; padding: 20px; margin: 0; }
+    .map-container { margin: 30px auto; width: 85%; height: 75vh; border: 2px solid #00ffcc; border-radius: 12px; overflow: hidden; }
+    #map { width: 100%; height: 100%; background: #242424; }
+    p { color: #aaa; }
+
+    /* Custom styling to make the permanent labels look clean and readable */
+    .custom-label {
+      background: rgba(34, 34, 34, 0.9);
+      color: #00ffcc;
+      border: 1px solid #00ffcc;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-weight: bold;
+      font-size: 11px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Visited Locations Tracker</h1>
+  <div class="map-container"><div id="map"></div></div>
+  <p>Your custom visited locations with permanent text labels displaying their names.</p>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    var map = L.map('map').setView([22.295, 91.979], 11);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '© OpenStreetMap contributors, © CARTO',
+      subdomains: 'abcd', maxZoom: 20
+    }).addTo(map);
+
+    // Your coordinates — feel free to change the names inside the quotes ("") 
+    // to match your exact saved places!
+    var myPlaces = [
+      { name: "Chattogram City Point", coords: [22.335, 91.831] },
+      { name: "Anwara / Karnaphuli Border", coords: [22.257, 91.884] },
+      { name: "Karnaphuli River North Point", coords: [22.385, 91.983] },
+      { name: "Boalkhali East Point", coords: [22.386, 92.035] },
+      { name: "Dhaniahut Area", coords: [22.338, 92.015] },
+      { name: "Shakpura / Patiya Border", coords: [22.316, 92.013] },
+      { name: "Srimai Forest Area", coords: [22.268, 92.083] },
+      { name: "Patiya South Side Spot", coords: [22.185, 92.001] },
+      { name: "Chandanaish Center Spot", coords: [22.203, 92.045] },
+      { name: "Chandanaish East Point", coords: [22.208, 92.098] },
+      { name: "Gachbaria North", coords: [22.185, 92.038] },
+      { name: "Gachbaria South / Sangu River Area", coords: [22.161, 92.025] }
+    ];
+
+    var markerBounds = L.featureGroup();
+    
+    myPlaces.forEach(function(place) {
+      var marker = L.marker(place.coords);
+      
+      // This line forces the text to stay visible right next to/above the icon permanently
+      marker.bindTooltip(place.name, {
+        permanent: true, 
+        direction: 'top', 
+        className: 'custom-label',
+        offset: [0, -10]
+      });
+
+      markerBounds.addLayer(marker);
+      marker.addTo(map);
+    });
+
+    map.fitBounds(markerBounds.getBounds(), {padding: [60, 60]});
+  </script>
+</body>
+</html>
